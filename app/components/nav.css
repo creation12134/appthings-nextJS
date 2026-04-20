@@ -1,0 +1,434 @@
+.theme-light .Nav {
+    --content: var(--gray9);
+    --bg: var(--g-bg-tertiary);
+    --divider: var(--gray4);
+    --border-bottom: var(--gray3);
+    --get-core: var(--orange8);
+    --get-core-hover: var(--orange7);
+}
+
+.theme-dark .Nav {
+	--content: var(--gray2);
+	--bg: var(--gray9);
+	--divider: #363a42;
+	--border-bottom: #21272b;
+	--get-core: #ff815f;
+  	--get-core-hover: #fe9c81;
+}
+
+
+
+.Nav {
+	height: 45px;
+	box-sizing: border-box;
+	padding-left: 8px;
+	display: flex;
+	align-items: center;
+	background: var(--bg);
+	font: var(--f-16);
+	z-index: 20;
+}
+
+@media screen and (min-width: 480px) {
+  .Nav {
+  	height: 55px;
+  }
+}
+
+
+@media screen and (min-width: 600px) {
+  .Nav {
+  	position: fixed;
+    top: 0px;
+	left: 0px;
+	right: 0px;
+	padding-left: 20px;
+  }
+}
+
+.Nav::after {
+	display: block;
+	content: "";
+	position: absolute;
+	bottom: 0px;
+	left: 0px;
+	right: 0px;
+	height: 1px;
+	background: var(--border-bottom);
+}
+
+.Nav > * {
+	flex-shrink: 0;
+}
+
+.NavMenuBtn {
+	position: relative;
+	display: flex;
+	width: fit-content;
+	align-items: center;
+	overflow: hidden;
+	flex-shrink: 0;
+	padding: 4px;
+	color: var(--content);
+}
+
+.IconSpan {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.IconSpan svg {
+	fill: currentcolor;
+	width: 24px;
+    height: 24px;
+}
+
+.IconSvg {
+	fill: currentcolor;
+	width: 24px;
+	height: 24px;
+}
+
+.NavLogo {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding: 0px 24px;
+	cursor: pointer;
+}
+
+.NavLogo .LogoContainer {
+	display: inline-flex;
+	position: relative;
+}
+
+.NavLogo .LogoContainer .LogoText {
+	display: none;
+}
+
+@media screen and (min-width: 480px) {
+	.NavLogo .LogoContainer .LogoText {
+		display: inline-flex;
+	}
+}
+
+.LogoSvgSpan {
+	color: var(--g-brand);
+	display: inline-block;
+	width: auto;
+	height: 26px;
+	margin-right: 2px;
+}
+
+.LogoSvgSpan svg {
+	width: auto;
+	height: 26px;
+	fill: currentColor;
+}
+
+.LogoText {
+	color: var(--content);
+	display: inline-flex;
+	width: 84px;
+	height: 26px;
+}
+
+.NavLink {
+	height: auto;
+    padding-left: 0px;
+    padding-right: 0px;
+	color: var(--content);
+	font: var(--f-14-bld);
+	margin-right: 24px;
+	display: flex;
+}
+
+.Nav .NavLinks {
+	display: none;
+}
+
+@media screen and (min-width: 1024px) {
+	.Nav .NavLinks {
+		display: flex;
+	}
+}
+
+.NavDivider {
+	width: 1px;
+	height: 20px;
+	background: var(--g-divider3);
+	margin-right: 24px;
+	display: none;
+}
+
+@media screen and (min-width: 600px) {
+	.NavDivider {
+		display: block;
+	}
+}
+
+.NavSearchForm {
+	position: relative;
+	width: 200px;
+	flex-shrink: 1;
+	margin-right: 0px;
+	display: none;
+}
+
+@media screen and (min-width: 600px) {
+	.NavSearchForm {
+		display: block;
+	}
+}
+
+.NavSearchForm .FormContainer {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+
+	box-sizing: border-box;
+	padding: 7px 11px;
+	min-height: 40px;
+	background: var(--g-input-bg);
+    color: var(--g-typography-tertiary);
+	border: 1px solid var(--g-input-border);
+	border: 1px solid var(--stroke-default);
+	border-radius: 2px;
+	cursor: text;
+
+	padding: 6px 8px;
+	min-height: 34px;
+	background: var(--bg);
+	border-color: var(--stroke-default);
+}
+
+.theme-light .NavSearchForm .FormContainer {
+	--typography-default: var(--gray5);
+    --bg: var(--gray2);
+    --stroke-default: var(--gray3);
+    --typography-filled: var(--gray9);
+}
+
+.FormContainer input {
+    flex: 1 1 0%;
+    padding: 0px;
+    box-sizing: border-box;
+    min-width: 20px;
+    border: none;
+    font: var(--f-14-reg);
+    background: transparent;
+    margin-left: 8px;
+    color: var(--typography-filled) !important;
+}
+
+.theme-light .FormContainer input {
+	--typography-default: var(--gray5);
+    --bg: var(--gray2);
+    --stroke-default: var(--gray3);
+    --typography-filled: var(--gray9);
+}
+
+
+.FormContainer:hover {
+	border-color: var(--g-stroke-hover);
+}
+
+.FormContainer:focus-within {
+    border-color: var(--g-input-border-focus);
+}
+
+.FormContainer input:focus-visible {
+    outline: none;
+}
+
+.FormContainer input::placeholder {
+    color: var(--g-typography-tertiary);
+}
+
+.NavFormSvgSpan {
+	display: contents;
+	color: var(--g-typography-tertiary);
+}
+
+.NavFormSvgSpan .IconSpan {
+    color: var(--typography-default);
+}
+
+.NavFormSvgSpan svg {
+	width: 14px;
+	height: 14px;
+}
+
+.RightNav {
+	margin-left: auto;
+	padding-left: 12px;
+    display: none;
+    align-items: center;
+    height: 100%;
+	flex-shrink: 0;
+}
+
+@media screen and (min-width: 280px) {
+	.RightNav {
+		display: flex
+	}
+  }
+
+.AddMenuDiv {
+	position: relative;
+    align-items: center;
+    margin-right: 16px;
+	height: 100%;
+    display: flex;
+}
+
+.AddMenuDiv:hover {
+	z-index: 20;
+}
+
+.AddMenuDiv .ButtonTextSpan {
+	display: none;
+}
+
+@media screen and (min-width: 768px) {
+	.AddMenuDiv .ButtonTextSpan {
+		display: block;
+	}
+}
+
+button {
+	position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font: 0.875rem / 1.429 var(--font), sans-serif;
+    text-transform: none;
+    border-radius: 2px;
+    white-space: nowrap;
+}
+
+.AddMenuDiv .SubmitButton, .gradient-button {
+	padding: 0 24px;
+    height: auto;
+    min-height: 32px;
+	padding-left: 20px;
+	color: var(--D1);
+	background: var(--gradient4);
+}
+
+
+.AddMenuDiv .button-container {
+	display: flex;
+}
+
+.AddMenu{
+	height: 100%;
+}
+
+.AddMenu .AddMenuList{
+    position: absolute;
+	top: 100%;
+	right: -16px;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    /* clip: rect(1px, 1px, 1px, 1px); */
+    white-space: nowrap;
+}
+
+.AddMenu .AddMenuList {
+	visibility: visible;
+	transition-delay: 0ms;
+    margin-top: -1px;
+	position: absolute;
+    padding: 0;
+    z-index: 1;
+}
+
+.AddMenuDiv:hover .AddMenu .AddMenuList {
+    /* clip: unset; */
+    white-space: unset;
+    overflow: unset;
+    height: unset;
+    width: 150px;
+    position: absolute;
+}
+
+
+.AddMenuItem {
+	display: flex;
+	justify-content: center;
+}
+
+.AddMenuItem:first-child>* {
+
+}
+
+.AddMenuItem .AddMenuBtn {
+	display: block;
+	border: 0;
+    padding: 11px 24px;
+    width: 100%;
+    text-align: center;
+
+
+	font: var(--f-14-reg);
+    background: var(--g-bg-tertiary);
+    color: var(--g-typography-primary);
+    letter-spacing: normal;
+    height: 32px;
+    line-height: 32px;
+    box-sizing: content-box;
+    justify-content: center;
+    cursor: pointer;
+    outline-offset: -.25rem;
+}
+
+.AddMenuItem .AddMenuBtn:hover {
+    background: var(--g-bg-secondary);
+}
+
+.SubMenu {
+	width: 285px;
+    height: 326px;
+	position: absolute;
+	top: 100%;
+	right: -1px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    /* border-right-color: var(--g-stroke-subtle-on-tertiary); */
+
+	text-align: left;
+	text-transform: none;
+	white-space: normal;
+	display: none;
+}
+
+@media screen and (min-width: 600px) {
+	.SubMenu {
+		top: -1px;
+		right: 148px;
+	}
+}
+
+.SubMenu .SubMenuCard {
+	width: 245px;
+    height: 314px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.SubMenu .SubMenuCard .FadedText {
+	font: var(--f-14-reg);
+    color: var(--g-typography-tertiary);
+}
+
+.AddMenuItem .AddMenuBtn:hover .SubMenu {
+	display: flex;
+    align-items: center;
+}

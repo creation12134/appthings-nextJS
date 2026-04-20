@@ -1,0 +1,52 @@
+.loading-svg {
+    position: relative;
+    height: 80px;
+    min-height: 80px;
+    width: 100%;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.loading-svg-overlay {
+    height: 100%;
+    position: relative;
+    z-index: 999;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/*.loading-spinne-overlay .loading-spinne-background {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #fff;
+    opacity: .5;
+
+    background: rgb(234, 234, 233);
+    opacity: 1;
+}*/
+
+
+.loading-svg-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-svg svg {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+@media screen and (min-width: 768px) {
+    .loading-svg svg {
+        width: 64px !important;
+        height: 64px !important;
+    }
+}

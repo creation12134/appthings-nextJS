@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Firebase App Editor</title>
+  <style type="text/css">
+    :root {
+      font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+      font-family: "Arial", sans-serif;
+      line-height: 1.5;
+      font-weight: 400;
+    
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      --primary-color: #191970;  /* (Midnight Blue) */
+      --background-color: #101030; /* (Slightly Darker and Desaturated) */
+      --foreground-color: #393b42; /* (Text) - Lighter Desaturated Color for Readability */
+      --accent-color: #204080; /* (Subtle Contrast) */
+      --secondary-color: #ddeabf; /* (Darker and More Desaturated) */
+      --secondary-color: #ffffff; /* (Darker and More Desaturated) */
+      --gradient4: linear-gradient(121deg,#00f2ff,#00ff8a);
+      --g-input-border-focus: #00e59b;
+    }
+    body {
+      padding-block: 2rem;
+      margin-left: auto;
+      margin-right: auto;
+      width: 90%;
+      align-items: center;
+      background-color: hsl(204.23deg 20% 8%);
+      background-color: #06070d;
+      color: var(--secondary-color);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      border: none;
+      border-radius: 4px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input, textarea {
+      background-color: var(--foreground-color);
+      color: var(--secondary-color);
+      border-radius: 2px;
+      padding: 8px;
+      font-family: inherit;
+      border: solid 2px transparent;
+/*       transition: border ease-in-out 100ms; */
+    }
+
+    input {
+      min-width: 18rem;
+      --font: "Arial", Arial, sans-serif;
+      --f-14-reg: 0.875rem/1.429 var(--font);
+      --typography-filled: #fafafa;
+      box-sizing: border-box;
+      border: solid 1px#363a42;
+      font: var(--f-14-reg);
+      background: #ffffff08;
+      margin-left: 8px;
+      color: var(--typography-filled) !important;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgb(104, 104, 104);
+      --g-typography-tertiary: #838592;
+      color: var(--g-typography-tertiary);
+    }
+
+
+    input:focus-visible, textarea:focus-visible {
+      outline: 0;
+      border: solid 1px #8447ff;
+      border: solid 1px var(--g-input-border-focus);
+/*       box-shadow: 0px -0px 8px 2px var(--primary-color); */
+    }
+
+    textarea {
+      min-width: 28rem;
+      min-height: 4rem;
+      --font: "Arial", Arial, sans-serif;
+      --f-14-reg: 0.875rem/1.429 var(--font);
+      --typography-filled: #fafafa;
+      box-sizing: border-box;
+      border: solid 1px#363a42;
+      font: var(--f-14-reg);
+      background: #ffffff08;
+      margin-left: 8px;
+      color: var(--typography-filled) !important;
+    }
+
+    #app-upload-form {
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media screen and (min-width: 1024px) {
+      #app-upload-form {
+        width: 800px;
+      }
+    }
+
+    @media screen and (min-width: 1200px) {
+      #app-upload-form {
+        width: 1024px;
+      }
+    }
+
+    #app-upload-form button[type="submit"], #app-upload-form button[type="button"] {
+          font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    display: flex;
+    height: auto;
+    min-height: 32px;
+    padding: 0 24px 0 20px;
+    color: #06070d;
+      padding: 12px 16px;
+      background-color: var(--primary-color);
+      background: var(--gradient4);
+      color: var(--background-color);
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    #app-upload-form .input-wrapper {
+      padding-block: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+      font-weight: 600;
+      border-bottom: solid 1px #393b424f;
+    }
+
+
+    @media screen and (min-width: 768px) {
+      #app-upload-form .input-wrapper {
+        flex-direction: row;
+      }
+    }
+
+    #app-upload-form .input-wrapper label {
+      font-size: 1.125rem;
+      font-weight: 400;
+    }
+
+    .app-versions {
+      padding-top: 2rem;
+    }
+
+    .app-versions .version-set {
+      padding-block: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <form autocomplete="on" id="app-upload-form">
+    <div class="input-wrapper">
+      <label for="docId">Document ID:</label>
+      <input type="text" name="docId" placeholder="document_id" required>
+      <button type="button" id="fetch-button">Fetch Data</button>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="appId">App ID:</label>
+      <input type="text" name="appId" placeholder="app_id" required>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="name">App Name:</label>
+      <input type="text" name="name" placeholder="name" required>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="packageName">Package Name:</label>
+      <input type="text" name="packageName" placeholder="package_name" required>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="developer">App Developer:</label>
+      <input type="text" name="developer" placeholder="developer">
+    </div>
+
+    <div class="input-wrapper">
+      <label for="developerLink">App Developer Link:</label>
+      <input type="text" name="developerLink" placeholder="developer_link">
+    </div>
+
+    <div class="input-wrapper">
+      <label for="iconLink">App Icon Link:</label>
+      <input type="text" name="iconLink" placeholder="icon">
+    </div>
+
+    <div class="input-wrapper">
+      <label for="size">App Size:</label>
+      <input type="text" name="size" placeholder="size">
+    </div>
+
+    <div class="input-wrapper">
+      <label for="metaDescription">Meta Description:</label>
+      <input name="metaDescription" placeholder="meta description">
+    </div>
+
+    <div class="input-wrapper">
+      <label for="description">App Description <i>(Separated By /n)</i>:</label>
+      <textarea name="description" placeholder="description (Separated By /n)"></textarea>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="tags">App Tags <i>(Separated By commas)</i>:</label>
+      <input name="tags" placeholder="tags (separated by commas)"></input>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="genre">App Genre:</label>
+      <input type="text" name="genre" placeholder="genre">
+    </div>
+
+    <div class="input-wrapper">
+      <label for="type">App Type:</label>
+      <input type="text" name="type" placeholder="type">
+    </div>
+
+    <div class="input-wrapper">
+      <label for="updatedAt">App Updated At:</label>
+      <input type="datetime-local" name="updatedAt">
+    </div>
+
+    <!-- App Screenshots -->
+    <div class="input-wrapper">
+      <label for="screenshots">App Screenshot URLs <i>(separated by commas)</i>:</label>
+      <textarea name="screenshots" placeholder="screenshots (separated by commas)"></textarea>
+    </div>
+
+
+    <div class="app-versions">
+      <!-- App Versions -->
+      <h2>App Versions</h2>
+      <div class="version-set">
+      <div class="input-wrapper">
+        <label for="version">App Version:</label>
+        <input type="text" name="version" placeholder="version">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="downloadLink">Download Link:</label>
+        <input type="text" name="downloadLink" placeholder="download_link">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="architecture">Architecture:</label>
+        <input type="text" name="architecture" placeholder="supported_cpu_architectures. Separated by commas">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="androidVersion">Android Version:</label>
+        <input type="text" name="androidVersion" placeholder="required_android_version">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="updatedAt">updated At:</label>
+        <input type="text" name="updatedAt" placeholder="updated_at">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="releaseNotes">Release Notes (Separated by commas):</label>
+        <input type="text" name="releaseNotes" placeholder="release_notes. Separated by commas">
+      </div>
+      </div>
+    </div>
+    <button type="button" id="addVersionBtn">Add Another Version</button>
+
+    <button type="submit">Upload App</button>
+  </form>
+
+    <!-- Firebase SDK and Script to Handle Form Submission -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const addVersionBtn = document.getElementById('addVersionBtn');
+    const versionContainer = document.querySelector('.app-versions');
+    addVersionBtn.addEventListener('click', () => {
+      const versionSet = document.createElement('div');
+      versionSet.classList.add('version-set');
+
+      const versionInputs = `
+        <div class="input-wrapper">
+          <label for="version">App Version:</label>
+          <input type="text" name="version" placeholder="Version">
+        </div>
+        <div class="input-wrapper">
+          <label for="downloadLink">Download Link:</label>
+          <input type="text" name="downloadLink" placeholder="Download Link">
+        </div>
+
+        <div class="input-wrapper">
+          <label for="architecture">Architecture:</label>
+          <input type="text" name="architecture" placeholder="Architecture. Separated by commas">
+        </div>
+
+        <div class="input-wrapper">
+          <label for="androidVersion">Android Version:</label>
+          <input type="text" name="androidVersion" placeholder="Android Version">
+        </div>
+
+        <div class="input-wrapper">
+          <label for="updatedAt">updated At:</label>
+          <input type="text" name="updatedAt" placeholder="Version Updated At">
+        </div>
+
+        <div class="input-wrapper">
+          <label for="releaseNotes">Release Notes (Separated by commas):</label>
+          <input type="text" name="releaseNotes" placeholder="Release Notes. Separated by commas">
+        </div>
+      `;
+
+      versionSet.innerHTML = versionInputs;
+      versionContainer.appendChild(versionSet);
+    });
+
+    var firebaseConfig = {
+      apiKey: "AIzaSyDvH9buDj1f2iBAV42p3h8eQYd0paU5y1E",
+      authDomain: "anmods-61f6d.firebaseapp.com",
+      projectId: "anmods-61f6d",
+      storageBucket: "anmods-61f6d.appspot.com",
+      messagingSenderId: "271942057180",
+      appId: "1:271942057180:web:ec504122bd8b053f6a0819"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+
+    // Fetch data from Firestore and populate form fields
+    document.getElementById('fetch-button').addEventListener('click', function() {
+      var docId = document.querySelector('input[name="docId"]').value.trim();
+
+      db.collection("games").doc(docId).get().then(function(doc) {
+        if (doc.exists) {
+          var data = doc.data();
+          document.querySelector('input[name="appId"]').value = data.app_id || '';
+          document.querySelector('input[name="name"]').value = data.name || '';
+          document.querySelector('input[name="packageName"]').value = data.package_name || '';
+          document.querySelector('input[name="developer"]').value = data.developer || '';
+          document.querySelector('input[name="developerLink"]').value = data.developer_link || '';
+          document.querySelector('input[name="iconLink"]').value = data.icon || '';
+          document.querySelector('input[name="size"]').value = data.size || '';
+          document.querySelector('input[name="metaDescription"]').value = data.meta.description || '';
+          document.querySelector('textarea[name="description"]').value = data.description.join("/n") || '';
+          document.querySelector('input[name="tags"]').value = data.tags || '';
+          document.querySelector('input[name="genre"]').value = data.genre || '';
+          document.querySelector('input[name="type"]').value = data.type || '';
+          document.querySelector('input[name="updatedAt"]').value = data.updated_at || new Date();
+          document.querySelector('textarea[name="screenshots"]').value = data.screenshots || '';
+          if (data.versions && data.versions.length > 0) {
+            document.querySelector('input[name="version"]').value = data.versions[0].version || '';
+            document.querySelector('input[name="downloadLink"]').value = data.versions[0].download_link || '';
+            document.querySelector('input[name="architecture"]').value = data.versions[0].supported_cpu_architectures || '';
+            document.querySelector('input[name="androidVersion"]').value = data.versions[0].required_android_version || '';
+            document.querySelector('input[name="updatedAt"]').value = data.versions[0].updated_at || '';
+            document.querySelector('input[name="releaseNotes"]').value = data.versions[0].release_notes || '';
+          }
+        } else {
+          alert("No such document!");
+        }
+      }).catch(function(error) {
+        console.error("Error fetching document: ", error);
+      });
+    });
+
+
+    const form = document.querySelector("#app-upload-form");
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+
+      const versionsData = []; // Array to store version information
+
+      // Loop through the version fields to gather information for each version
+      const versionSets = document.querySelectorAll('.version-set');
+      versionSets.forEach((versionSet) => {
+        const version = versionSet.querySelector('input[name="version"]');
+        const downloadLink = versionSet.querySelector('input[name="downloadLink"]');
+        const architecture = versionSet.querySelector('input[name="architecture"]');
+        const androidVersion = versionSet.querySelector('input[name="androidVersion"]');
+        const releaseNotes = versionSet.querySelector('input[name="releaseNotes"]');
+        // ... (get other version input fields)
+        
+        // Check if all required fields exist before pushing data
+        if (version && downloadLink /* ... and other fields */) {
+          const versionInfo = {
+            version: version.value.trim(),
+            download_link: downloadLink.value.trim(),
+            supported_cpu_architectures: architecture.value.split(','),
+            required_android_version: androidVersion.value.trim(),
+            release_notes: releaseNotes.value.split(','),
+            updated_at: new Date(),
+          };
+          versionsData.push(versionInfo);
+        }
+      });
+
+      var docId = form.docId.value.trim();
+
+      db.collection("games").doc(docId).set({
+        app_id: form.appId.value.trim(),
+        name: form.name.value.trim(),
+        package_name: form.packageName.value.trim(),
+        developer: form.developer.value.trim(),
+        developer_link: form.developerLink.value.trim(),
+        icon:  form.iconLink.value.trim(),
+        size: form.size.value.trim(),
+        meta: {
+          description: form.metaDescription.value.trim(),
+        },
+        description: form.description.value.split("/n"),
+        tags: form.tags.value.trim().split(","),
+        genre: form.genre.value.trim(),
+        type: form.type.value.trim(),
+        updated_at: firebase.firestore.FieldValue.serverTimestamp(),
+        screenshots: form.screenshots.value.trim().split(","),
+        versions: versionsData,
+      })
+      .then(function() {
+        alert("App successfully Updated!");
+        // document.getElementById('app-upload-form').reset();
+      })
+      .catch(function(error) {
+        console.error("Error writing document: ", error);
+      });
+    });
+  </script>
+</body>
+</html>

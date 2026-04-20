@@ -1,0 +1,38 @@
+.container {
+    display: flex;
+/*     flex-wrap: wrap; */
+    margin-top:  20px;
+}
+
+.container p {
+  font-size: 18px;
+  margin:  0px !important;
+  padding-left: 1rem;
+}
+
+.picture img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    font-size: 14px;
+  }
+  
+  .picture {
+    display: block;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 306 / 172;
+    overflow: hidden;
+
+    flex-basis: 30%;
+    height: auto;
+    flex-shrink: 0;
+  }
+  
+  @media (min-width: 768px) {
+    .picture {
+      width: 100%;
+      height: auto;
+      height: fit-content;
+    }
+  }

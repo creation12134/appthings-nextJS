@@ -1,0 +1,55 @@
+.SearchContainer {
+    background-color: var(--g-bg-primary);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+@media screen and (min-width: 600px) {
+    .SearchContainer {
+        padding-right: 0px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media screen and (min-width: 600px) {
+    .CarouselContent .SearchContainer {
+        padding-right: 0px;
+    }
+}
+
+.SearchContainer .Search {
+    width: 100%;
+    display: flex;
+    border: 1px solid var(--g-input-border);
+    border-radius: 2px;
+}
+
+.Search input {
+    width: 100%;
+    flex: 1 1;
+    padding-right: 20px;
+    padding-left: 20px;
+    height: 44px;
+    box-sizing: border-box;
+    border: none;
+    font: var(--f-16-reg);
+    background: transparent;
+    color: var(--typography-filled) !important;
+}
+
+.theme-light .Search input {
+    --typography-default: var(--gray5);
+    --bg: var(--gray2);
+    --stroke-default: var(--gray3);
+    --typography-filled: var(--gray9);
+}
+
+.SearchButton {
+    padding: 0px 20px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    background: transparent;
+}

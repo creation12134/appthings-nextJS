@@ -1,0 +1,169 @@
+.modal-portal {
+  /* your styles here */
+}
+
+.modal-overlay {
+  --g-modal-screen-overlay: rgb(6 7 13 / 80%);
+  z-index: 39;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 19;
+  transition: opacity 10ms .25s;
+  background: var(--g-modal-screen-overlay);
+
+  top: 45px;
+}
+
+@media screen and (min-width: 480px) {
+  .modal-overlay {
+    top: 55px;
+  }
+}
+
+.modal-content {
+  position: fixed;
+  top: 45px;
+  bottom: 0;
+  left: -288px;
+  transition: transform .3s;
+  background: var(--g-bg-primary);
+  outline: none;
+  transform: translateX(288px);
+}
+
+@media screen and (min-width: 480px) {
+  .modal-content {
+    top: 55px;
+  }
+}
+
+
+.nav-container {
+  width: 288px;
+    height: 100%;
+        overflow: auto;
+}
+
+.networkbar {
+  box-sizing: border-box;
+    padding-bottom: 64px;
+    background: var(--g-bg-primary);
+        border: none;
+    padding-bottom: 128px;
+}
+
+.networkbar-title:not(:focus):not(:active):not(:focus-within) {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+}
+
+.ad-container {
+  /* your styles here */
+}
+
+.ad-iframe {
+  /* your styles here */
+}
+
+.menu-list {
+  /* your styles here */
+}
+
+.menu-item {
+  /* your styles here */
+}
+
+.menu-link-container {
+      position: relative;
+}
+
+.menu-link-wrapper {
+  font: var(--f-14-reg);
+    color: var(--g-typography-secondary);
+    box-sizing: border-box;
+    height: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    align-content: center;
+    justify-content: stretch;
+    position: relative;
+    width: 288px;
+      width: auto;
+      height: 54px;
+}
+
+.menu-link {
+      padding: 12px 0 12px 16px;
+      cursor: pointer;
+          color: var(--g-typography-secondary);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-gap: 16px;
+    padding: 12px 24px;
+    align-items: center;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+.menu-link-icon {
+  position: relative;
+    z-index: 0;
+    height: 24px;
+    color: var(--g-typography-primary);
+}
+
+.icon-core {
+  /* your styles here */
+}
+
+.icon-home {
+  /* your styles here */
+}
+
+.icon-shop {
+  /* your styles here */
+}
+
+.icon-dailychallenges {
+  /* your styles here */
+}
+
+.icon-topics {
+  /* your styles here */
+}
+
+.icon-forums {
+  /* your styles here */
+}
+
+.nav-spacer {
+  /* your styles here */
+}
+
+.btn-login {
+  /* your styles here */
+}
+
+.auth-links {
+  /* your styles here */
+}
+
+.auth-link {
+  /* your styles here */
+}
+
+.auth-separator {
+  /* your styles here */
+}
